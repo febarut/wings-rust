@@ -1,0 +1,84 @@
+[package]
+name = "wings"
+version = "0.1.0"
+edition = "2024"
+description = "Rust implementation of the Pterodactyl Wings game server daemon"
+license = "MIT"
+
+[dependencies]
+anyhow = "1.0"
+async-trait = "0.1"
+axum = { version = "0.8", features = ["ws", "multipart"] }
+axum-server = { version = "0.8", features = ["tls-rustls"] }
+rustls = { version = "0.23", default-features = false, features = ["aws_lc_rs"] }
+rustls-acme = { version = "0.15.4", features = ["axum"] }
+bzip2 = "0.5"
+xz2 = "0.1"
+zstd = "0.13"
+brotli = "9.1.6"
+lz4_flex = "0.14.2"
+rar-reader = "0.1.0"
+sevenz-rust2 = "0.28.0"
+sha2 = "0.11"
+base64 = "0.22"
+bollard = "0.18"
+bytes = "1.9"
+chrono = { version = "0.4", features = ["serde"] }
+clap = { version = "4.5", features = ["derive"] }
+flate2 = "1.0"
+futures-util = "0.3"
+globset = "0.4"
+hex = "0.4"
+hmac = "0.12"
+http = "1.2"
+http-body-util = "0.1"
+ipnet = "2"
+jsonwebtoken = "9.3"
+mime_guess = "2.0"
+mime = "0.3"
+percent-encoding = "2"
+quick-xml = "0.37"
+rand = "0.8"
+regex = "1.11"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls", "stream"] }
+rusqlite = { version = "0.32", features = ["bundled"] }
+russh = { version = "0.66", default-features = false, features = ["flate2", "ring", "cipher-aes-cbc", "cipher-aes-ctr", "cipher-aes-gcm", "kex-dh", "kex-ecdh", "key-ecdsa", "key-encryption", "hash-sha1"] }
+russh-sftp = "4.0"
+rust-ini = "0.21"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+serde_yaml = "0.9"
+sha1 = "0.10"
+subtle = "2.6"
+sysinfo = "0.33"
+tar = "0.4"
+thiserror = "2.0"
+tokio = { version = "1.43", features = ["full"] }
+tokio-util = { version = "0.7", features = ["io-util", "codec"] }
+tower = { version = "0.5", features = ["util"] }
+tower-http = { version = "0.6", features = ["trace", "cors"] }
+tracing = "0.1"
+tracing-appender = "0.2"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+url = "2.5"
+uuid = { version = "1.11", features = ["v4", "serde"] }
+walkdir = "2.5"
+zip = "2.2"
+
+tempfile = "3.14"
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+backtrace = "0.3"
+stats_alloc = "0.1.10"
+pprof = { version = "0.15", default-features = false, features = ["prost-codec"] }
+
+[dev-dependencies]
+rcgen = { version = "0.13", default-features = false, features = ["aws_lc_rs", "pem"] }
+tokio-tungstenite = "0.29"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
